@@ -1,0 +1,51 @@
+{
+  "vanilla_fixes_rg.rolling_gate.category.vanilla_fixes_rg": "原版漏洞修复",
+  "vanilla_fixes_rg.rolling_gate.category.bugfix": "漏洞修复",
+  "vanilla_fixes_rg.rolling_gate.category.dupefix": "刷物修复",
+  "vanilla_fixes_rg.rolling_gate.category.redstone": "红石修复",
+
+  "vanilla_fixes_rg.rolling_gate.rule.lightningKillsDropsFix.name": "修复闪电摧毁掉落物",
+  "vanilla_fixes_rg.rolling_gate.rule.lightningKillsDropsFix.desc": "[MC-206922] 阻止闪电直接销毁地面上的物品实体。",
+
+  "vanilla_fixes_rg.rolling_gate.rule.voidKillsLoyaltyTridentsFix.name": "修复虚空吞噬忠诚三叉戟",
+  "vanilla_fixes_rg.rolling_gate.rule.voidKillsLoyaltyTridentsFix.desc": "[MC-126092] 带有忠诚附魔的三叉戟落入虚空时自动返回主人而非被销毁。",
+
+  "vanilla_fixes_rg.rolling_gate.rule.endPortalPlatformDestroysBlocksFix.name": "修复末地黑曜石平台吞噬容器",
+  "vanilla_fixes_rg.rolling_gate.rule.endPortalPlatformDestroysBlocksFix.desc": "[MC-253210] 末地重生平台重新生成时保留含方块实体的方块（如箱子、潜影盒等）。",
+
+  "vanilla_fixes_rg.rolling_gate.rule.tntCantUseNetherPortalsFix.name": "修复点燃的TNT无法穿越下界传送门",
+  "vanilla_fixes_rg.rolling_gate.rule.tntCantUseNetherPortalsFix.desc": "[MC-9644] 允许点燃的 TNT 实体正常通过下界传送门。",
+
+  "vanilla_fixes_rg.rolling_gate.rule.fallingBlocksCantUseNetherPortalsFix.name": "修复下落方块无法穿越下界传送门",
+  "vanilla_fixes_rg.rolling_gate.rule.fallingBlocksCantUseNetherPortalsFix.desc": "[MC-9644] 允许下落方块实体正常通过下界传送门。",
+
+  "vanilla_fixes_rg.rolling_gate.rule.reloadSuffocationFix.name": "修复区块重载实体窒息",
+  "vanilla_fixes_rg.rolling_gate.rule.reloadSuffocationFix.desc": "[MC-2025] 防止实体在区块重新加载后卡入方块并受到窒息伤害。",
+
+  "vanilla_fixes_rg.rolling_gate.rule.beeStuckInVoidFix.name": "修复蜜蜂飞入虚空",
+  "vanilla_fixes_rg.rolling_gate.rule.beeStuckInVoidFix.desc": "[MC-167279] 阻止蜜蜂飞至世界最低高度以下掉入虚空。",
+
+  "vanilla_fixes_rg.rolling_gate.rule.villagerDiscountOverflowFix.name": "修复村民折扣溢出",
+  "vanilla_fixes_rg.rolling_gate.rule.villagerDiscountOverflowFix.desc": "[MC-159500] 将村民对玩家的声望值钳制在 [-200, 200]，防止折扣溢出。",
+
+  "vanilla_fixes_rg.rolling_gate.rule.pistonUpdateOrderIsLocationalFix.name": "修复活塞更新顺序位置相关性",
+  "vanilla_fixes_rg.rolling_gate.rule.pistonUpdateOrderIsLocationalFix.desc": "[MC-120986] 规范化活塞方块邻居更新的方向顺序。",
+
+  "vanilla_fixes_rg.rolling_gate.rule.comparatorUpdateOrderFix.name": "修复比较器更新顺序",
+  "vanilla_fixes_rg.rolling_gate.rule.comparatorUpdateOrderFix.desc": "[MC-11193] 比较器邻居更新时统一使用高优先级计划刻。",
+
+  "vanilla_fixes_rg.rolling_gate.rule.witherGriefingPortalFix.name": "修复凋灵破坏传送门方块",
+  "vanilla_fixes_rg.rolling_gate.rule.witherGriefingPortalFix.desc": "[MC-110265] 阻止凋灵爆炸破坏末地传送门、折跃门与下界传送门方块。",
+
+  "vanilla_fixes_rg.rolling_gate.rule.enderPearlChunkLoadingFix.name": "修复末影珍珠加载区块",
+  "vanilla_fixes_rg.rolling_gate.rule.enderPearlChunkLoadingFix.desc": "[MC-189677] 保持飞行中末影珍珠所在区块持续加载，落地后自动释放。",
+
+  "vanilla_fixes_rg.rolling_gate.rule.dupeRailFix.name": "修复刷铁轨",
+  "vanilla_fixes_rg.rolling_gate.rule.dupeRailFix.desc": "可选服务端规则：阻止粘液块/蜂蜜块活塞刷铁轨。",
+
+  "vanilla_fixes_rg.rolling_gate.rule.dupeCarpetFix.name": "修复刷地毯",
+  "vanilla_fixes_rg.rolling_gate.rule.dupeCarpetFix.desc": "可选服务端规则：阻止粘液块/蜂蜜块活塞刷地毯。",
+
+  "vanilla_fixes_rg.rolling_gate.rule.dupeTntFix.name": "修复刷TNT",
+  "vanilla_fixes_rg.rolling_gate.rule.dupeTntFix.desc": "可选服务端规则：阻止粘液块与珊瑚扇活塞刷 TNT。"
+}
