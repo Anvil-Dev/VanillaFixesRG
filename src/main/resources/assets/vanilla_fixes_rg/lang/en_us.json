@@ -1,51 +1,51 @@
 {
-  "vanilla_fixes_rg.rolling_gate.category.vanilla_fixes_rg": "VanillaFixesRG",
-  "vanilla_fixes_rg.rolling_gate.category.bugfix": "Bug Fixes",
-  "vanilla_fixes_rg.rolling_gate.category.dupefix": "Dupe Fixes",
-  "vanilla_fixes_rg.rolling_gate.category.redstone": "Redstone Fixes",
+  "rolling_gate.category.vanilla_fixes_rg": "VanillaFixesRG",
+  "rolling_gate.category.bugfix": "Bug Fixes",
+  "rolling_gate.category.dupefix": "Dupe Fixes",
+  "rolling_gate.category.redstone": "Redstone Fixes",
 
-  "vanilla_fixes_rg.rolling_gate.rule.lightningKillsDropsFix.name": "Lightning Kills Drops Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.lightningKillsDropsFix.desc": "[MC-206922] Prevent lightning bolts from destroying dropped item entities.",
+  "vanilla_fixes_rg.rolling_gate.rule.lightning_kills_drops_fix": "Lightning Kills Drops Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.lightning_kills_drops_fix.desc": "[MC-206922] Prevent lightning bolts from destroying dropped item entities.",
 
-  "vanilla_fixes_rg.rolling_gate.rule.voidKillsLoyaltyTridentsFix.name": "Void Kills Loyalty Tridents Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.voidKillsLoyaltyTridentsFix.desc": "[MC-126092] Return Loyalty tridents to their owner when falling into the void instead of discarding them.",
+  "vanilla_fixes_rg.rolling_gate.rule.void_kills_loyalty_tridents_fix": "Void Kills Loyalty Tridents Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.void_kills_loyalty_tridents_fix.desc": "[MC-126092] Return Loyalty tridents to their owner when falling into the void instead of discarding them.",
 
-  "vanilla_fixes_rg.rolling_gate.rule.endPortalPlatformDestroysBlocksFix.name": "End Platform Preserves Block Entities Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.endPortalPlatformDestroysBlocksFix.desc": "[MC-253210] Prevent End obsidian platform regeneration from deleting blocks with block entities.",
+  "vanilla_fixes_rg.rolling_gate.rule.end_portal_platform_destroys_blocks_fix": "End Platform Preserves Block Entities Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.end_portal_platform_destroys_blocks_fix.desc": "[MC-253210] Prevent End obsidian platform regeneration from deleting blocks with block entities.",
 
-  "vanilla_fixes_rg.rolling_gate.rule.tntCantUseNetherPortalsFix.name": "TNT Uses Nether Portals Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.tntCantUseNetherPortalsFix.desc": "[MC-9644] Allow primed TNT entities to travel cleanly through Nether portals.",
+  "vanilla_fixes_rg.rolling_gate.rule.tnt_cant_use_nether_portals_fix": "TNT Uses Nether Portals Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.tnt_cant_use_nether_portals_fix.desc": "[MC-9644] Allow primed TNT entities to travel cleanly through Nether portals.",
 
-  "vanilla_fixes_rg.rolling_gate.rule.fallingBlocksCantUseNetherPortalsFix.name": "Falling Blocks Use Nether Portals Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.fallingBlocksCantUseNetherPortalsFix.desc": "[MC-9644] Allow falling block entities to travel cleanly through Nether portals.",
+  "vanilla_fixes_rg.rolling_gate.rule.falling_blocks_cant_use_nether_portals_fix": "Falling Blocks Use Nether Portals Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.falling_blocks_cant_use_nether_portals_fix.desc": "[MC-9644] Allow falling block entities to travel cleanly through Nether portals.",
 
-  "vanilla_fixes_rg.rolling_gate.rule.reloadSuffocationFix.name": "Chunk Reload Suffocation Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.reloadSuffocationFix.desc": "[MC-2025] Prevent entities from taking wall suffocation damage right after chunk reload.",
+  "vanilla_fixes_rg.rolling_gate.rule.reload_suffocation_fix": "Chunk Reload Suffocation Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.reload_suffocation_fix.desc": "[MC-2025] Prevent entities from taking wall suffocation damage right after chunk reload.",
 
-  "vanilla_fixes_rg.rolling_gate.rule.beeStuckInVoidFix.name": "Bee Stuck in Void Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.beeStuckInVoidFix.desc": "[MC-167279] Prevent bees from flying below world minY into the void.",
+  "vanilla_fixes_rg.rolling_gate.rule.bee_stuck_in_void_fix": "Bee Stuck in Void Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.bee_stuck_in_void_fix.desc": "[MC-167279] Prevent bees from flying below world minY into the void.",
 
-  "vanilla_fixes_rg.rolling_gate.rule.villagerDiscountOverflowFix.name": "Villager Discount Overflow Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.villagerDiscountOverflowFix.desc": "[MC-159500] Clamp villager player reputation values to [-200, 200] to avoid overflow.",
+  "vanilla_fixes_rg.rolling_gate.rule.villager_discount_overflow_fix": "Villager Discount Overflow Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.villager_discount_overflow_fix.desc": "[MC-159500] Clamp villager player reputation values to [-200, 200] to avoid overflow.",
 
-  "vanilla_fixes_rg.rolling_gate.rule.pistonUpdateOrderIsLocationalFix.name": "Piston Update Order Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.pistonUpdateOrderIsLocationalFix.desc": "[MC-120986] Enforce deterministic directional neighbor update order for pistons.",
+  "vanilla_fixes_rg.rolling_gate.rule.piston_update_order_is_locational_fix": "Piston Update Order Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.piston_update_order_is_locational_fix.desc": "[MC-120986] Enforce deterministic directional neighbor update order for pistons.",
 
-  "vanilla_fixes_rg.rolling_gate.rule.comparatorUpdateOrderFix.name": "Comparator Update Order Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.comparatorUpdateOrderFix.desc": "[MC-11193] Use consistent high-priority tick scheduling for comparator neighbor updates.",
+  "vanilla_fixes_rg.rolling_gate.rule.comparator_update_order_fix": "Comparator Update Order Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.comparator_update_order_fix.desc": "[MC-11193] Use consistent high-priority tick scheduling for comparator neighbor updates.",
 
-  "vanilla_fixes_rg.rolling_gate.rule.witherGriefingPortalFix.name": "Wither Portal Griefing Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.witherGriefingPortalFix.desc": "[MC-110265] Prevent Wither explosions from breaking End Portal, End Gateway, and Nether Portal blocks.",
+  "vanilla_fixes_rg.rolling_gate.rule.wither_griefing_portal_fix": "Wither Portal Griefing Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.wither_griefing_portal_fix.desc": "[MC-110265] Prevent Wither explosions from breaking End Portal, End Gateway, and Nether Portal blocks.",
 
-  "vanilla_fixes_rg.rolling_gate.rule.enderPearlChunkLoadingFix.name": "Ender Pearl Chunk Loading Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.enderPearlChunkLoadingFix.desc": "[MC-189677] Keep the chunk of a flying Ender Pearl loaded until it lands or is removed.",
+  "vanilla_fixes_rg.rolling_gate.rule.ender_pearl_chunk_loading_fix": "Ender Pearl Chunk Loading Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.ender_pearl_chunk_loading_fix.desc": "[MC-189677] Keep the chunk of a flying Ender Pearl loaded until it lands or is removed.",
 
-  "vanilla_fixes_rg.rolling_gate.rule.dupeRailFix.name": "Rail Duplication Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.dupeRailFix.desc": "Optional server fix preventing slime/honey piston rail duplication.",
+  "vanilla_fixes_rg.rolling_gate.rule.dupe_rail_fix": "Rail Duplication Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.dupe_rail_fix.desc": "Optional server fix preventing slime/honey piston rail duplication.",
 
-  "vanilla_fixes_rg.rolling_gate.rule.dupeCarpetFix.name": "Carpet Duplication Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.dupeCarpetFix.desc": "Optional server fix preventing slime/honey piston carpet duplication.",
+  "vanilla_fixes_rg.rolling_gate.rule.dupe_carpet_fix": "Carpet Duplication Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.dupe_carpet_fix.desc": "Optional server fix preventing slime/honey piston carpet duplication.",
 
-  "vanilla_fixes_rg.rolling_gate.rule.dupeTntFix.name": "TNT Duplication Fix",
-  "vanilla_fixes_rg.rolling_gate.rule.dupeTntFix.desc": "Optional server fix preventing slime/coral piston TNT duplication."
+  "vanilla_fixes_rg.rolling_gate.rule.dupe_tnt_fix": "TNT Duplication Fix",
+  "vanilla_fixes_rg.rolling_gate.rule.dupe_tnt_fix.desc": "Optional server fix preventing slime/coral piston TNT duplication."
 }

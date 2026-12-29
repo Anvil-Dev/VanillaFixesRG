@@ -28,6 +28,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent;
+import net.neoforged.neoforge.common.world.chunk.TicketController;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityStruckByLightningEvent;
@@ -53,10 +55,19 @@ public final class VanillaFixesEvents {
     private static final Map<UUID, Long> RECENTLY_JOINED = new ConcurrentHashMap<>();
     private static final Map<UUID, ChunkAnchor> PEARL_FORCED_CHUNKS = new ConcurrentHashMap<>();
 
+    public static final TicketController ENDER_PEARL_TICKET_CONTROLLER = new TicketController(
+        VanillaFixesRG.id("ender_pearl_chunk_loader"),
+        (level, ticketHelper) -> ticketHelper.getEntityTickets().keySet().forEach(ticketHelper::removeAllTickets)
+    );
+
     private record ChunkAnchor(ServerLevel level, ChunkPos pos) {
     }
 
     private VanillaFixesEvents() {
+    }
+
+    public static void onRegisterTicketControllers(@NotNull RegisterTicketControllersEvent event) {
+        event.register(ENDER_PEARL_TICKET_CONTROLLER);
     }
 
     /**
@@ -150,16 +161,30 @@ public final class VanillaFixesEvents {
             }
         }
 
-        // 4. Ender pearl chunk loading
-        if (VanillaFixesRules.enderPearlChunkLoadingFix && entity instanceof ThrownEnderpearl pearl) {
-            ChunkPos current = pearl.chunkPosition();
-            ChunkAnchor prev = PEARL_FORCED_CHUNKS.get(pearl.getUUID());
-            if (prev == null || prev.level() != serverLevel || !prev.pos().equals(current)) {
-                if (prev != null) {
-                    prev.level().setChunkForced(prev.pos().x(), prev.pos().z(), false);
+        // 4. Ender pearl chunk loading via dedicated TicketController (leaves admin /forceload untouched)
+        if (entity instanceof ThrownEnderpearl pearl) {
+            UUID pearlId = pearl.getUUID();
+            if (VanillaFixesRules.enderPearlChunkLoadingFix) {
+                ChunkPos current = pearl.chunkPosition();
+                ChunkAnchor prev = PEARL_FORCED_CHUNKS.get(pearlId);
+                if (prev == null || prev.level() != serverLevel || !prev.pos().equals(current)) {
+                    if (prev != null) {
+                        ENDER_PEARL_TICKET_CONTROLLER.forceChunk(
+                            prev.level(), pearlId, prev.pos().x(), prev.pos().z(), false, true
+                        );
+                    }
+                    ENDER_PEARL_TICKET_CONTROLLER.forceChunk(
+                        serverLevel, pearlId, current.x(), current.z(), true, true
+                    );
+                    PEARL_FORCED_CHUNKS.put(pearlId, new ChunkAnchor(serverLevel, current));
                 }
-                serverLevel.setChunkForced(current.x(), current.z(), true);
-                PEARL_FORCED_CHUNKS.put(pearl.getUUID(), new ChunkAnchor(serverLevel, current));
+            } else {
+                ChunkAnchor prev = PEARL_FORCED_CHUNKS.remove(pearlId);
+                if (prev != null) {
+                    ENDER_PEARL_TICKET_CONTROLLER.forceChunk(
+                        prev.level(), pearlId, prev.pos().x(), prev.pos().z(), false, true
+                    );
+                }
             }
         }
     }
@@ -170,15 +195,21 @@ public final class VanillaFixesEvents {
         RECENTLY_JOINED.remove(id);
         ChunkAnchor anchor = PEARL_FORCED_CHUNKS.remove(id);
         if (anchor != null) {
-            anchor.level().setChunkForced(anchor.pos().x(), anchor.pos().z(), false);
+            ENDER_PEARL_TICKET_CONTROLLER.forceChunk(
+                anchor.level(), id, anchor.pos().x(), anchor.pos().z(), false, true
+            );
         }
     }
 
     @SubscribeEvent
     public static void onServerStopping(@NotNull ServerStoppingEvent event) {
         RECENTLY_JOINED.clear();
-        for (ChunkAnchor anchor : PEARL_FORCED_CHUNKS.values()) {
-            anchor.level().setChunkForced(anchor.pos().x(), anchor.pos().z(), false);
+        for (Map.Entry<UUID, ChunkAnchor> entry : PEARL_FORCED_CHUNKS.entrySet()) {
+            UUID pearlId = entry.getKey();
+            ChunkAnchor anchor = entry.getValue();
+            ENDER_PEARL_TICKET_CONTROLLER.forceChunk(
+                anchor.level(), pearlId, anchor.pos().x(), anchor.pos().z(), false, true
+            );
         }
         PEARL_FORCED_CHUNKS.clear();
     }

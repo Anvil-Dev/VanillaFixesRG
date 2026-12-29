@@ -14,6 +14,7 @@ public class VanillaFixesRG {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public VanillaFixesRG(IEventBus modEventBus, ModContainer modContainer) {
+        modEventBus.addListener(VanillaFixesEvents::onRegisterTicketControllers);
     }
 
     public static @NotNull Identifier id(String path) {
